@@ -1,0 +1,90 @@
+@model Autopark.Web.Models.Vehicles.VehicleFormViewModel
+@* Общата форма за „Добави“ и „Редактирай“ – за да не пишем едно и също два пъти. *@
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.RegistrationNumber" class="form-label"></label>
+        <input asp-for="Input.RegistrationNumber" class="form-control text-uppercase" placeholder="CA1234AB" />
+        <span asp-validation-for="Input.RegistrationNumber" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-8">
+        <label asp-for="Input.Vin" class="form-label"></label>
+        <input asp-for="Input.Vin" class="form-control text-uppercase" maxlength="17" />
+        <span asp-validation-for="Input.Vin" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.Make" class="form-label"></label>
+        <input asp-for="Input.Make" class="form-control" />
+        <span asp-validation-for="Input.Make" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.Model" class="form-label"></label>
+        <input asp-for="Input.Model" class="form-control" />
+        <span asp-validation-for="Input.Model" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.Year" class="form-label"></label>
+        <input asp-for="Input.Year" class="form-control" />
+        <span asp-validation-for="Input.Year" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.CategoryId" class="form-label"></label>
+        <select asp-for="Input.CategoryId" asp-items="Model.Categories" class="form-select">
+            <option value="0">— изберете —</option>
+        </select>
+        <span asp-validation-for="Input.CategoryId" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.DepartmentId" class="form-label"></label>
+        <select asp-for="Input.DepartmentId" asp-items="Model.Departments" class="form-select">
+            <option value="">— без отдел —</option>
+        </select>
+        <span asp-validation-for="Input.DepartmentId" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.Status" class="form-label"></label>
+        <select asp-for="Input.Status" class="form-select">
+            @foreach (var s in Enum.GetValues<VehicleStatus>())
+            {
+                <option value="@s">@s.ToBulgarian()</option>
+            }
+        </select>
+        <span asp-validation-for="Input.Status" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.FuelType" class="form-label"></label>
+        <select asp-for="Input.FuelType" class="form-select">
+            @foreach (var f in Enum.GetValues<FuelType>())
+            {
+                <option value="@f">@f.ToBulgarian()</option>
+            }
+        </select>
+        <span asp-validation-for="Input.FuelType" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.FuelNormPer100Km" class="form-label"></label>
+        <input asp-for="Input.FuelNormPer100Km" class="form-control" inputmode="decimal" placeholder="напр. 5,6" />
+        <span asp-validation-for="Input.FuelNormPer100Km" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="Input.CurrentMileage" class="form-label"></label>
+        <input asp-for="Input.CurrentMileage" class="form-control" />
+        <span asp-validation-for="Input.CurrentMileage" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12 col-md-6">
+        <label asp-for="Input.ServiceIntervalKm" class="form-label"></label>
+        <input asp-for="Input.ServiceIntervalKm" class="form-control" />
+        <span asp-validation-for="Input.ServiceIntervalKm" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="Input.ServiceIntervalMonths" class="form-label"></label>
+        <input asp-for="Input.ServiceIntervalMonths" class="form-control" />
+        <span asp-validation-for="Input.ServiceIntervalMonths" class="text-danger small"></span>
+    </div>
+</div>

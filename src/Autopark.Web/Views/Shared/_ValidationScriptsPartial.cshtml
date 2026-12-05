@@ -1,2 +1,13 @@
-﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    // Българският формат използва десетична запетая (5,2), а jQuery Validation по подразбиране
+    // приема само точка (5.2). Тези две правила приемат и двете.
+    $.validator.methods.number = function (value, element) {
+        return this.optional(element) || /^-?\d+(?:[.,]\d+)?$/.test(value);
+    };
+    $.validator.methods.range = function (value, element, param) {
+        var number = parseFloat(String(value).replace(',', '.'));
+        return this.optional(element) || (number >= param[0] && number <= param[1]);
+    };
+</script>

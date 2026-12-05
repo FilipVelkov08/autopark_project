@@ -34,6 +34,9 @@ public static class DbSeeder
         await CreateUserAsync(userManager, "employee@autopark.bg", "Иван", "Петров", "Търговски представител", 1, RoleNames.Employee, demoPassword);
         await CreateUserAsync(userManager, "manager@autopark.bg", "Мария", "Георгиева", "Мениджър автопарк", 2, RoleNames.FleetManager, demoPassword);
         await CreateUserAsync(userManager, "admin@autopark.bg", "Николай", "Димитров", "Системен администратор", 3, RoleNames.Administrator, demoPassword);
+
+        // Демонстрационни служители, книжки, автомобили и документи (само при първо стартиране).
+        await DemoDataSeeder.SeedAsync(db, userManager, demoPassword);
     }
 
     private static async Task CreateUserAsync(

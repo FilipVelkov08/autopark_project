@@ -3,6 +3,7 @@ using Autopark.Data;
 using Autopark.Data.Entities;
 using Autopark.Data.Seeding;
 using Autopark.Services;
+using Autopark.Web.Helpers;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -52,6 +53,19 @@ builder.Services.AddAutoparkServices();
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+
+    // Десетични числа и със запетая, и с точка (5,2 и 5.2).
+    options.ModelBinderProviders.Insert(0, new DecimalModelBinderProvider());
+
+    // Съобщенията за грешно въведени стойности – на български вместо на английски.
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetValueMustBeANumberAccessor(field => $"Полето „{field}“ трябва да е число.");
+    messages.SetAttemptedValueIsInvalidAccessor((value, field) => $"Стойността „{value}“ не е валидна за „{field}“.");
+    messages.SetValueMustNotBeNullAccessor(field => $"Полето „{field}“ е задължително.");
+    messages.SetMissingBindRequiredValueAccessor(field => $"Липсва стойност за „{field}“.");
+    messages.SetValueIsInvalidAccessor(value => $"Стойността „{value}“ не е валидна.");
+    messages.SetNonPropertyAttemptedValueIsInvalidAccessor(value => $"Стойността „{value}“ не е валидна.");
+    messages.SetNonPropertyValueMustBeANumberAccessor(() => "Стойността трябва да е число.");
 });
 
 var app = builder.Build();

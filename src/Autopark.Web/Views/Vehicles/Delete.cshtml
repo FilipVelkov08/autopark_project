@@ -1,0 +1,33 @@
+@model Autopark.Services.Vehicles.VehicleDetailsModel
+@{
+    ViewData["Title"] = "Изтриване на автомобил";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h1 class="h4">Изтриване на автомобил</h1>
+                <p class="mb-3">Сигурни ли сте, че искате да изтриете <strong>@Model.RegistrationNumber</strong> (@Model.Make @Model.Model)?</p>
+
+                @if (Model.HasHistory)
+                {
+                    <div class="alert alert-warning">
+                        Този автомобил има история (документи, резервации или други записи) и не може да бъде изтрит.
+                        Вместо това го редактирайте и сменете статуса на „Изведен от употреба“.
+                    </div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редактирай</a>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Назад</a>
+                }
+                else
+                {
+                    <p class="text-danger small">Действието не може да бъде отменено.</p>
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Да, изтрий</button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Отказ</a>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

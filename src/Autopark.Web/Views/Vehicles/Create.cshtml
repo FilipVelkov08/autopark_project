@@ -1,0 +1,19 @@
+@model Autopark.Web.Models.Vehicles.VehicleFormViewModel
+@{
+    ViewData["Title"] = "Нов автомобил";
+}
+
+<h1 class="h3 mb-3">Нов автомобил</h1>
+
+<form asp-action="Create" method="post" novalidate>
+    <partial name="_VehicleForm" model="Model" />
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Запиши</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

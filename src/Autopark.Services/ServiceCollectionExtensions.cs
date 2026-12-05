@@ -1,4 +1,5 @@
 using Autopark.Services.Dashboard;
+using Autopark.Services.Vehicles;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Autopark.Services;
@@ -14,6 +15,7 @@ public static class ServiceCollectionExtensions
     {
         // Scoped = един обект на HTTP заявка (както и DbContext).
         services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<IVehicleService, VehicleService>();
 
         return services;
     }
