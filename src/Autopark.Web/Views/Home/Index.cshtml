@@ -1,8 +1,73 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Autopark.Data.Constants
+@model Autopark.Web.Models.Home.DashboardViewModel
+@{
+    ViewData["Title"] = "Начало";
+    var s = Model.Summary;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="mb-4">
+    <h1 class="h3 mb-1">Здравейте, @Model.FullName</h1>
+    <div class="text-muted">Роля: @Model.RoleName</div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Моите активни резервации</div>
+                <div class="display-6">@s.MyActiveReservations</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Свободни автомобили</div>
+                <div class="display-6">@s.AvailableVehicles <span class="fs-6 text-muted">от @s.TotalVehicles</span></div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole(RoleNames.FleetManager) || User.IsInRole(RoleNames.Administrator))
+    {
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Заявки за одобрение</div>
+                    <div class="display-6">@s.PendingReservations</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Автомобили в сервиз</div>
+                    <div class="display-6">@s.VehiclesInService</div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (User.IsInRole(RoleNames.Administrator))
+    {
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Активни служители</div>
+                    <div class="display-6">@s.ActiveEmployees</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Отдели</div>
+                    <div class="display-6">@s.Departments</div>
+                </div>
+            </div>
+        </div>
+    }
 </div>
